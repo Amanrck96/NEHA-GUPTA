@@ -713,70 +713,104 @@ export const AdminDashboard = ({ isOpen, onClose, onRefreshData }) => {
 
             {/* TAB 5: ARTIST BUSINESS PROFILE */}
             {activeTab === 'business' && (
-              <form onSubmit={handleSaveBusiness} className="p-6 space-y-4 text-xs max-h-[70vh] overflow-y-auto">
-                <h4 className="font-serif text-xl font-bold text-gold-gradient">Neha Gupta Business & Social Profile</h4>
+              <div className="p-6 space-y-6 max-h-[70vh] overflow-y-auto text-xs">
+                <form onSubmit={handleSaveBusiness} className="space-y-4">
+                  <h4 className="font-serif text-xl font-bold text-gold-gradient">Neha Gupta Business & Social Profile</h4>
 
-                <div className="grid sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-stone-300 font-semibold mb-1">Artist Name</label>
-                    <input
-                      type="text"
-                      value={business.name}
-                      onChange={(e) => setBusinessState({ ...business, name: e.target.value })}
-                      className="w-full p-3 rounded-xl bg-stone-900 border border-stone-700 text-[#E6C687]"
-                    />
+                  <div className="grid sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-stone-300 font-semibold mb-1">Artist Name</label>
+                      <input
+                        type="text"
+                        value={business.name}
+                        onChange={(e) => setBusinessState({ ...business, name: e.target.value })}
+                        className="w-full p-3 rounded-xl bg-stone-900 border border-stone-700 text-[#E6C687]"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-stone-300 font-semibold mb-1">Title / Credentials</label>
+                      <input
+                        type="text"
+                        value={business.title}
+                        onChange={(e) => setBusinessState({ ...business, title: e.target.value })}
+                        className="w-full p-3 rounded-xl bg-stone-900 border border-stone-700 text-stone-200"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-stone-300 font-semibold mb-1">Instagram Handle</label>
+                      <input
+                        type="text"
+                        value={business.instagram}
+                        onChange={(e) => setBusinessState({ ...business, instagram: e.target.value })}
+                        className="w-full p-3 rounded-xl bg-stone-900 border border-stone-700 text-rose-300 font-bold"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-stone-300 font-semibold mb-1">Phone / WhatsApp</label>
+                      <input
+                        type="text"
+                        value={business.phone}
+                        onChange={(e) => setBusinessState({ ...business, phone: e.target.value })}
+                        className="w-full p-3 rounded-xl bg-stone-900 border border-stone-700 text-emerald-300 font-bold"
+                      />
+                    </div>
                   </div>
 
                   <div>
-                    <label className="block text-stone-300 font-semibold mb-1">Title / Credentials</label>
-                    <input
-                      type="text"
-                      value={business.title}
-                      onChange={(e) => setBusinessState({ ...business, title: e.target.value })}
+                    <label className="block text-stone-300 font-semibold mb-1">Studio Physical Address</label>
+                    <textarea
+                      rows={2}
+                      value={business.address}
+                      onChange={(e) => setBusinessState({ ...business, address: e.target.value })}
                       className="w-full p-3 rounded-xl bg-stone-900 border border-stone-700 text-stone-200"
                     />
                   </div>
-                </div>
 
-                <div className="grid sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-stone-300 font-semibold mb-1">Instagram Handle</label>
-                    <input
-                      type="text"
-                      value={business.instagram}
-                      onChange={(e) => setBusinessState({ ...business, instagram: e.target.value })}
-                      className="w-full p-3 rounded-xl bg-stone-900 border border-stone-700 text-rose-300 font-bold"
-                    />
+                  <button
+                    type="submit"
+                    className="px-6 py-3 rounded-xl bg-gold-gradient text-stone-950 font-extrabold text-xs uppercase"
+                  >
+                    Save Profile Changes
+                  </button>
+                </form>
+
+                {/* Permanent Backup & Restore Data Section */}
+                <div className="pt-6 border-t border-stone-800 space-y-3">
+                  <h4 className="font-serif text-lg font-bold text-gold-gradient">💾 Permanent Site Backup & Restore</h4>
+                  <p className="text-stone-400 text-[11px]">
+                    Download a full backup of all services, images, reels, and bookings to keep on your phone or computer.
+                  </p>
+
+                  <div className="flex flex-wrap gap-3">
+                    <button
+                      onClick={() => {
+                        const fullData = {
+                          services,
+                          gallery,
+                          bookings,
+                          business,
+                          siteVisuals,
+                          exportedAt: new Date().toISOString()
+                        };
+                        const blob = new Blob([JSON.stringify(fullData, null, 2)], { type: 'application/json' });
+                        const url = URL.createObjectURL(blob);
+                        const a = document.createElement('a');
+                        a.href = url;
+                        a.download = `Neha_Gupta_Salon_Backup_${new Date().toISOString().split('T')[0]}.json`;
+                        a.click();
+                      }}
+                      className="px-4 py-2.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-[#E6C687] font-bold text-xs border border-stone-700"
+                    >
+                      📥 Export Permanent Backup File (.json)
+                    </button>
                   </div>
-
-                  <div>
-                    <label className="block text-stone-300 font-semibold mb-1">Phone / WhatsApp</label>
-                    <input
-                      type="text"
-                      value={business.phone}
-                      onChange={(e) => setBusinessState({ ...business, phone: e.target.value })}
-                      className="w-full p-3 rounded-xl bg-stone-900 border border-stone-700 text-emerald-300 font-bold"
-                    />
-                  </div>
                 </div>
-
-                <div>
-                  <label className="block text-stone-300 font-semibold mb-1">Studio Physical Address</label>
-                  <textarea
-                    rows={2}
-                    value={business.address}
-                    onChange={(e) => setBusinessState({ ...business, address: e.target.value })}
-                    className="w-full p-3 rounded-xl bg-stone-900 border border-stone-700 text-stone-200"
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  className="px-6 py-3 rounded-xl bg-gold-gradient text-stone-950 font-extrabold text-xs uppercase"
-                >
-                  Save Profile Changes
-                </button>
-              </form>
+              </div>
             )}
 
             {/* TAB 6: EMAIL SETTINGS */}
