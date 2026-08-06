@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Luxury Glassmorphism */
+  .glass-card {
+    background: rgba(18, 15, 24, 0.75);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(230, 198, 135, 0.18);
+  }
+
+  .glass-card-hover {
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .glass-card-hover:hover {
+    border-color: rgba(230, 198, 135, 0.45);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px -15px rgba(230, 198, 135, 0.12);
+  }
+
+  /* Gold Text Gradient */
+  .text-gold-gradient {
+    background: linear-gradient(135deg, #FFF4D0 0%, #E6C687 50%, #C49A45 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Rose Gold Text Gradient */
+  .text-rose-gold-gradient {
+    background: linear-gradient(135deg, #FDE8E5 0%, #E2B4B2 50%, #C88684 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Gold Button Gradient */
+  .bg-gold-gradient {
+    background: linear-gradient(135deg, #F5D796 0%, #E6C687 50%, #D4A755 100%);
+  }
+  .bg-gold-gradient:hover {
+    background: linear-gradient(135deg, #FFF0C8 0%, #F5D796 50%, #E6C687 100%);
+  }
+
+  /* Subtle Ambient Glow */
+  .glow-gold {
+    box-shadow: 0 0 50px -10px rgba(230, 198, 135, 0.25);
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #08070A;
+}
+::-webkit-scrollbar-thumb {
+  background: #231E2B;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #E6C687;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #08070A;
+  color: #FAFAF7;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  overflow-x: hidden;
+}
