@@ -6,7 +6,7 @@ import { InstagramIcon as Instagram } from './Icons';
 export const Navbar = ({ business, siteVisuals }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const navigate = useNavigate();
-  const artistPic = siteVisuals?.artistPortraitImage || "https://scontent.cdninstagram.com/v/t51.82787-19/584590300_17845122009613612_7101167480561945281_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=104&ccb=7-5&_nc_sid=f7ccc5&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy44NjIuQzIifQ%3D%3D&_nc_ohc=TTlcJZH7NF8Q7kNvwEkkB0L&_nc_oc=AdrBh0PNcPhKwBnfR_rxBgvpAzpXRDjrOQebEb_h2Hu9zhYgstL6LPGxgb3YQbp7l86cP28lvk8gnpANog-I0MBQ&_nc_zt=24&_nc_ht=scontent.cdninstagram.com&_nc_gid=knkEuOduAGvNrjU92jZh7Q&_nc_ss=7b689&oh=00_AQG7hZrnL5WzihFJI564mHq3rJjKSZSyirfIVkW-Pa6SFQ&oe=6A7A9F0A";
+  const artistPic = siteVisuals?.artistPortraitImage || "/images/neha_profile_official.jpg";
 
   const navItems = [
     { path: '/', label: 'Home' },
